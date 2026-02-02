@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine 💘</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Poppins", system-ui, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 45px 50px;
+            border-radius: 26px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.18);
+            width: 400px;
+            position: relative;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+            color: #333;
+        }
+
+        p {
+            margin: 0 0 30px;
+            color: #666;
+        }
+
+        .buttons {
+            position: relative;
+            height: 160px;
+            transition: opacity 0.4s ease;
+        }
+
+        .buttons.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 18px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            user-select: none;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            color: #064635;
+            font-weight: 600;
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #ff5858, #f857a6);
+            color: white;
+            position: absolute;
+            left: 210px;
+            top: 70px;
+        }
+
+        #celebration {
+            display: none;
+            margin-top: 25px;
+            animation: pop 0.5s ease forwards;
+        }
+
+        #celebration h2 {
+            margin-bottom: 12px;
+            color: #e91e63;
+        }
+
+        #celebration img {
+            width: 220px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0.6);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .confetti span {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            opacity: 0.85;
+            animation: fall 1.6s linear infinite;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-20px) rotate(0deg);
+            }
+            to {
+                transform: translateY(360px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Would you like to be my Valentine? 💕</h1>
+    <p>I promise unlimited smiles 😌</p>
+
+    <div class="buttons" id="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙄</button>
+    </div>
+
+    <div id="celebration">
+        <h2>
+            Guess it is official now ❤️<br>
+            You + Me = My favorite love story
+        </h2>
+        <img src="pic.jpg" alt="Us">
+    </div>
+
+    <div class="confetti" id="confetti"></div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const buttons = document.getElementById("buttons");
+    const celebration = document.getElementById("celebration");
+    const confetti = document.getElementById("confetti");
+
+    function moveNoButton() {
+        const maxX = buttons.clientWidth - noBtn.offsetWidth;
+        const maxY = buttons.clientHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    buttons.addEventListener("mousemove", (e) => {
+        const rect = noBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        if (Math.abs(e.clientX - cx) < 90 && Math.abs(e.clientY - cy) < 60) {
+            moveNoButton();
+        }
+    });
+
+    noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+        buttons.classList.add("hidden");
+        setTimeout(() => {
+            buttons.style.display = "none";
+        }, 400);
+
+        celebration.style.display = "block";
+        spawnConfetti();
+    });
+
+    function spawnConfetti() {
+        confetti.innerHTML = "";
+        for (let i = 0; i < 30; i++) {
+            const piece = document.createElement("span");
+            piece.style.left = Math.random() * 100 + "%";
+            piece.style.animationDelay = Math.random() + "s";
+            piece.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+            confetti.appendChild(piece);
+        }
+    }
+</script>
+
+</body>
+</html>
+
